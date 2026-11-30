@@ -46,12 +46,10 @@ public class Main extends Application {
     //   - hijos del marco: cabecera (id "cabecera"), barraEstado (id "barraEstado")
     //     y la pantalla actual (clase "pantalla")
     //   - método mostrar(Pantalla p): deja la pantalla recibida como única pantalla del marco
-    
     private final BorderPane marco = new BorderPane();
-
     // TODO A1.1 — FIN
     private final Label lblFoco = new Label("Foco: —");
-    private final PauseTransition temporizador = new PauseTransition(Duration.seconds(30));
+    private final PauseTransition temporizador = new PauseTransition(Duration.seconds(3000));
     private Stage ventana;
     private Scene scene;
     private int tamanoLetra = 14;
@@ -89,6 +87,7 @@ public class Main extends Application {
         //   Se comprueba: cabecera (id "cabecera") arriba y barraEstado (id "barraEstado") abajo, a todo el ancho.
         marco.setTop(cabecera);
         marco.setBottom(barraEstado);
+        //marco.getChildren().addAll(cabecera, barraEstado);
         // TODO A1.2 — FIN
 
         scene = new Scene(marco);
@@ -98,8 +97,8 @@ public class Main extends Application {
         //   Nombres que usan los tests:
         //   - etiqueta lblFoco (id "lblFoco"): texto "Foco: <id> (<Tipo>)", generado con describir(nodo)
         //   - foco inicial con el método enfocar() de cada pantalla (TODO D1.2 a D1.5)
-        scene.focusOwnerProperty().addListener((obs, viejo, nuevo)->{
-            lblFoco.setText(describir(nuevo));
+        scene.focusOwnerProperty().addListener((obs, viejo, ahora)->{
+            lblFoco.setText(describir(ahora));
         });
 
 
@@ -121,6 +120,7 @@ public class Main extends Application {
         // TODO D3.1 — INICIO: Atajo F1 para la ayuda (apartado D3)
         //   Se comprueba: F1, con el foco en cualquier control y en cualquier pantalla, llama a mostrarAyuda().
         scene.getAccelerators().put(new KeyCodeCombination(KeyCode.F1), this::mostrarAyuda);
+
 
         // TODO D3.1 — FIN
 
@@ -227,7 +227,16 @@ public class Main extends Application {
         //   - atributo recibo (Stage): título "Recibo", propietaria ventana, 300 x 260
         //   - contenido con id "recibo" y botón con id "btnCerrarRecibo" (ya creados)
         //   - nunca hay más de una ventana visible con el título "Recibo"
-
+        Scene escena = new Scene(contenido, 300, 260);
+        escena.getStylesheets().addAll(scene.getStylesheets());
+        recibo = new Stage();
+        recibo.setTitle("Recibo");
+        recibo.initOwner(ventana);
+        recibo.initModality(Modality.NONE);
+        recibo.setScene(escena);
+        btnCerrar.setOnAction(e->recibo.close());
+        recibo.show();
+        ventana.requestFocus();
 
         // TODO E3.1 — FIN
     }

@@ -27,3 +27,4 @@ public class Cliente {
     public void registrarFallo() { fallos++; }
     public void reiniciarFallos() { fallos = 0; }
 }
+

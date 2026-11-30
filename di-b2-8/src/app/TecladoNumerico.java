@@ -25,9 +25,9 @@ public class TecladoNumerico extends GridPane {
 
     private static final String[] TECLAS = { "1", "2", "3", "4", "5", "6", "7", "8", "9", ",", "0", "←" };
 
-    private TextField destino;
+    //private static final List<Button> BOTONES = new ArrayList();
 
-    private static final List<Button> botones = new ArrayList<>();
+    private TextField destino;
 
     public TecladoNumerico(boolean conComa) {
         setId("teclado");
@@ -38,29 +38,31 @@ public class TecladoNumerico extends GridPane {
             tecla.getStyleClass().add("tecla");
             tecla.setId("tecla" + (t.equals(",") ? "Coma" : t.equals("←") ? "Borrar" : t));
             tecla.setOnAction(e -> pulsar(t));
-            
             if (t.equals(",") && !conComa) {
                 tecla.setDisable(true);
             }
             // TODO D2.1 — INICIO: Las teclas no reciben el foco (apartado D2)
             // Se comprueba: las teclas (clase "tecla") no reciben el foco.
             tecla.setFocusTraversable(false);
-
             // TODO D2.1 — FIN
 
             // TODO A2.2 — INICIO: Colocar cada tecla en su fila y columna (apartado A2)
             // Se comprueba: cada tecla en su fila y columna, según el dibujo de arriba.
+                    
+            add(tecla, i%3, i/3);
 
-            
             // TODO A2.2 — FIN
-            botones.add(tecla);
-        }
 
-        for (int f = 0; f < 3; f++) {
-            for (int c = 0; c < 4; c++) {
-                add(botones.get(c*3+f), f, c);
-            }
+            //BOTONES.add(tecla);
         }
+        /*
+        for (int c=0; c<3; c++){
+            for (int f=0; f<4; f++){
+                add(BOTONES.get(f*3+c), c, f);
+            }
+            ;
+        }
+            */
     }
 
     /**

@@ -60,25 +60,24 @@ public class PantallaLogin extends Pantalla {
         //   Nombres que usan los tests: txtTarjeta, txtPin, btnAceptar (ids ya asignados).
         //   Se comprueba: 16 dígitos en txtTarjeta -> foco en txtPin; Enter -> mismo efecto que btnAceptar;
         //   Esc -> txtTarjeta y txtPin vacíos y foco en txtTarjeta (método limpiar()).
-
         txtTarjeta.textProperty().addListener((obs, anterior, actual) -> {
-            if (actual.length() == 16) {
+            if (actual.length()== 16){
                 txtPin.requestFocus();
             }
         });
 
         txtPin.textProperty().addListener((obs, anterior, actual) -> {
-            if (actual.length() == 4) {
+            if (actual.length()== 4){
                 btnAceptar.requestFocus();
             }
         });
 
         addEventFilter(KeyEvent.KEY_PRESSED, e -> {
-            if (e.getCode() == KeyCode.ESCAPE) {
+            if (e.getCode() == KeyCode.ESCAPE){
                 limpiar();
                 e.consume();
                 txtTarjeta.requestFocus();
-            }else if(e.getCode() == KeyCode.ENTER){
+            }else if (e.getCode() == KeyCode.ENTER){
                 aceptar();
                 e.consume();
             }
@@ -118,12 +117,13 @@ public class PantallaLogin extends Pantalla {
         // Provisional: solo entra si los datos son correctos, sin avisar de nada
         if (banco.login(txtTarjeta.getText(), txtPin.getText()) == Banco.ResultadoLogin.CORRECTO) {
             app.iniciarSesion();
-        }else if(banco.login(txtTarjeta.getText(), txtPin.getText()) == Banco.ResultadoLogin.INCORRECTO){
-            app.alerta(AlertType.ERROR, "Error acceso", "Tarjeta o PIN no valido. Intentos restantes: " + banco.getIntentosRestantes());
+        } else if (banco.login(txtTarjeta.getText(), txtPin.getText()) == Banco.ResultadoLogin.INCORRECTO){
+            app.alerta(Alert.AlertType.ERROR, "Error de acceso", "Tarjeta o PIN no válidos. Intentos restantes: " + banco.getIntentosRestantes());
             txtPin.clear();
             txtPin.requestFocus();
-        }else{
-            app.alerta(AlertType.ERROR, "Bloqueo tarjeta", "Tarjeta bloqueada. Acuda a sucursal de Springfield");
+        } else {
+            // BLOQUEADA
+            app.alerta(Alert.AlertType.ERROR, "Bloqueo de la tarjeta", "Tarjeta bloqueada. Solicite otra");
             limpiar();
         }
         // TODO E1.1 — FIN

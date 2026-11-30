@@ -51,58 +51,55 @@ public class PantallaMenu extends Pantalla {
         });
 
         // TODO A3.1 — INICIO: Distribución del menú (apartado A3)
-        //   Nombres que usan los tests:
-        //   - contenedor de los cinco botones: id "menuOperaciones" y clase "menu-operaciones"
-        //   - contenedor de terminal + botones: clase "formulario"
-        //   - botones (ya creados): btnIngresar, btnRetirar, btnSaldo, btnCambiarPin, btnSalir
-        //   Obligatorio: comentario // LAYOUT: con la justificación.
-        setCenter(new Pane(terminal, btnIngresar, btnRetirar, btnSaldo, btnCambiarPin, btnSalir));
+        // Nombres que usan los tests:
+        // - contenedor de los cinco botones: id "menuOperaciones" y clase
+        // "menu-operaciones"
+        // - contenedor de terminal + botones: clase "formulario"
+        // - botones (ya creados): btnIngresar, btnRetirar, , ,
+        // btnSalir
+        // Obligatorio: comentario // LAYOUT: con la justificación.
+
         GridPane menuOperaciones = new GridPane();
-        menuOperaciones.getStyleClass().add("menuOperaciones");
+        menuOperaciones.getStyleClass().add("menu-operaciones");
         menuOperaciones.setId("menuOperaciones");
         ColumnConstraints c0 = new ColumnConstraints();
         c0.setPercentWidth(50);
         ColumnConstraints c1 = new ColumnConstraints();
         c1.setPercentWidth(50);
-        menuOperaciones.add(btnIngresar,0,0);
+        menuOperaciones.add(btnIngresar, 0, 0);
         btnIngresar.setMaxWidth(Double.MAX_VALUE);
-        menuOperaciones.add(btnRetirar,1,0);
+        menuOperaciones.add(btnRetirar, 1, 0);
         btnRetirar.setMaxWidth(Double.MAX_VALUE);
-        menuOperaciones.add(btnSaldo,0,1);
+        menuOperaciones.add(btnSaldo, 0, 1);
         btnSaldo.setMaxWidth(Double.MAX_VALUE);
-        menuOperaciones.add(btnCambiarPin,1,1);
+        menuOperaciones.add(btnCambiarPin, 1, 1);
         btnCambiarPin.setMaxWidth(Double.MAX_VALUE);
-        menuOperaciones.add(btnSalir,0,2,2,1);
+        menuOperaciones.add(btnSalir, 0, 2, 2, 1);
         btnSalir.setMaxWidth(Double.MAX_VALUE);
-        
-
         VBox formulario = new VBox();
-        formulario.getChildren().addAll(terminal,menuOperaciones);
+        formulario.getChildren().addAll(terminal, menuOperaciones);
         setCenter(formulario);
-
-
 
         // TODO A3.1 — FIN
 
         // TODO C2.1 — INICIO: Teclas del menú (apartado C2)
-        //   Se comprueba: DIGIT1..DIGIT5 y NUMPAD1..NUMPAD5 tienen el mismo efecto que
-        //   btnIngresar, btnRetirar, btnSaldo, btnCambiarPin y btnSalir; Enter, el del botón con el foco.
+        // Se comprueba: DIGIT1..DIGIT5 y NUMPAD1..NUMPAD5 tienen el mismo efecto que
+        // btnIngresar, btnRetirar, btnSaldo, btnCambiarPin y btnSalir; Enter, el del
+        // botón con el foco.
 
-        
-        addEventFilter(KeyEvent.KEY_PRESSED, e -> {
-            if (e.getCode() == KeyCode.DIGIT1 || e.getCode() == KeyCode.NUMPAD1) {
-                btnIngresar.fire();        
-            }else if(e.getCode() == KeyCode.DIGIT2 || e.getCode() == KeyCode.NUMPAD2){
+addEventFilter(KeyEvent.KEY_PRESSED, e -> {
+            if ((e.getCode() == KeyCode.DIGIT1) | (e.getCode() == KeyCode.NUMPAD1)){
+                btnIngresar.fire();
+            }else if ((e.getCode() == KeyCode.DIGIT2) | (e.getCode() == KeyCode.NUMPAD2)){
                 btnRetirar.fire();
-            }else if(e.getCode() == KeyCode.DIGIT3 || e.getCode() == KeyCode.NUMPAD3){
+            }else if ((e.getCode() == KeyCode.DIGIT3) | (e.getCode() == KeyCode.NUMPAD3)){
                 btnSaldo.fire();
-            }else if(e.getCode() == KeyCode.DIGIT4 || e.getCode() == KeyCode.NUMPAD4){
+            }else if ((e.getCode() == KeyCode.DIGIT4) | (e.getCode() == KeyCode.NUMPAD4)){
                 cambiarPin();
-            }else if(e.getCode() == KeyCode.DIGIT4 || e.getCode() == KeyCode.NUMPAD4){
+            }else if ((e.getCode() == KeyCode.DIGIT5) | (e.getCode() == KeyCode.NUMPAD5)){
                 btnSalir.fire();
             }
         });
-
 
         // TODO C2.1 — FIN
     }
@@ -123,9 +120,8 @@ public class PantallaMenu extends Pantalla {
     @Override
     public void enfocar() {
         // TODO D1.4 — INICIO: Foco inicial del menú (apartado D1)
-        //   Se comprueba: foco en btnIngresar.
+        // Se comprueba: foco en btnIngresar.
         btnIngresar.requestFocus();
-
         // TODO D1.4 — FIN
     }
 
