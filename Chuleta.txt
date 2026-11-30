@@ -1,0 +1,60 @@
+EVENTOS:
+-Botones:
+            btnSaludar.setOnAction(e -> {
+                lblMensaje.setText("¡Hola!");
+            });
+
+-Click:
+        imagen.setOnMouseClicked(e -> {
+            lblMensaje.setText("Clic en x=" + e.getX() + ", y=" + e.getY());
+            if (e.getClickCount() == 2) {
+                lblMensaje.setText("¡Doble clic!");
+            }
+        });
+
+
+
+
+
+LISTENERS:
+-Cambio de texto:
+                    txtNombre.textProperty().addListener((obs, textoViejo, textoNuevo) -> {
+                        lblMensaje.setText("Has escrito: " + textoNuevo);
+                    });
+
+                    // Activar "Guardar" solo si hay nombre
+                    txtNombre.textProperty().addListener((obs, viejo, nuevo) ->
+                    btnGuardar.setDisable(nuevo.isBlank()));
+
+-Tecla pulsada:
+                txtNombre.setOnKeyPressed(e -> {
+                    if (e.getCode() == KeyCode.ENTER) {
+                        lblMensaje.setText("Has pulsado Enter");
+                    }
+                });
+
+
+
+
+FOCO:
+-JAVA:
+        // Dar el foco inicial cuando la ventana ya se muestra
+        Platform.runLater(() -> txtNombre.requestFocus());
+
+        // Reaccionar al ganar o perder el foco
+        txtNombre.focusedProperty().addListener((obs, antes, ahora) -> {
+            if (!ahora) validarNombre();   // al salir del campo
+        });
+
+-CSS:
+        /* Color del anillo de foco en toda la aplicación */
+        .root {
+            -fx-focus-color: #3f51b5;         /* anillo nítido */
+            -fx-faint-focus-color: #3f51b522; /* halo suave exterior */
+        }
+        
+        /* Resaltar un control cuando tiene el foco */
+        .button:focused {
+            -fx-border-color: #ffc107;
+            -fx-border-width: 3;
+        }

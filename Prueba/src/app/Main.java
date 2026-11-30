@@ -12,7 +12,7 @@ public class Main extends Application {
     String mensaje = "!";
     public String repetir(int cont){
         
-        for (int i=0; i==cont; i++){
+        for (int i=0; i<=cont; i++){
             mensaje = mensaje + "!"; 
         }
         return mensaje;
@@ -24,11 +24,12 @@ public class Main extends Application {
                 + " · JavaFX " + System.getProperty("javafx.version"));
         Button boton = new Button("Pulsa aquí");
         boton.setOnAction(e -> {
-            if (contador >0) {etiqueta.setText("¡Te dije que no me tocaras!" + repetir(contador));}
+            contador++;
+            if (contador >1) {etiqueta.setText("¡Te dije que no me tocaras!" + repetir(contador));}
             else{
                 etiqueta.setText("¡No me toques!");
             }
-            contador++;             
+                         
             
         });
 
